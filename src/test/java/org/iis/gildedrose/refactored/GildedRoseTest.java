@@ -33,7 +33,7 @@ class GildedRoseTest {
 
     @DisplayName("Increases its quality by two if sellIn is zero")
     @Test
-    void givenAQualityValueAndSellInIsZeroWhenUpdateThenQualityIncreasesByOne() {
+    void givenAQualityValueAndSellInIsZeroWhenUpdateThenQualityIncreasesByTwo() {
       // Arrange
       int quality = 10;
       int sellIn = 0;
@@ -48,7 +48,7 @@ class GildedRoseTest {
       assertEquals(quality + 2, newQuality);
     }
 
-    @DisplayName("Does not increase its quality with this is 50 and sell in is 0")
+    @DisplayName("Does not increase its quality when this is 50 and sell in is 0")
     @Test
     void givenAQualityValueOf50AndSellInIsZeroWhenUpdateThenQualityRemains() {
       // Arrange
@@ -65,7 +65,7 @@ class GildedRoseTest {
       assertEquals(quality, newQuality);
     }
 
-    @DisplayName("Does not increase its quality with this is 50 and sell in is positive")
+    @DisplayName("Does not increase its quality when this is 50 and sell in is positive")
     @Test
     void givenAQualityValueOf50AndSellInIsPositiveWhenUpdateThenQualityRemains() {
       // Arrange
@@ -82,13 +82,13 @@ class GildedRoseTest {
       assertEquals(quality, newQuality);
     }
 
-    @DisplayName("Decreases sell in with this is positive")
+    @DisplayName("Decreases sell in when this is positive")
     @Test
     void givenAPositiveSellInValueWhenUpdateThenItsValueDecreasesByOne() {
       // Arrange
       int quality = 50;
       int sellIn = 2;
-      Item item = new Item("Aged Brie", sellIn, quality);
+      Item item = new Item(AGED_BRIE, sellIn, quality);
       GildedRose gildedRose = new GildedRose(new Item[] {item});
 
       // Act
@@ -99,13 +99,30 @@ class GildedRoseTest {
       assertEquals(sellIn - 1, newSellIn);
     }
 
-    @DisplayName("Decreases sell in with this is zero")
+    @DisplayName("Decreases sell in when this is zero")
     @Test
     void givenAZeroSellInValueWhenUpdateThenItsValueDecreasesByOne() {
       // Arrange
       int quality = 50;
       int sellIn = 0;
-      Item item = new Item("Aged Brie", sellIn, quality);
+      Item item = new Item(AGED_BRIE, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new Item[] {item});
+
+      // Act
+      gildedRose.updateQuality();
+
+      // Assert
+      int newSellIn = item.sellIn;
+      assertEquals(sellIn - 1, newSellIn);
+    }
+
+    @DisplayName("Decreases sell in when this is negative")
+    @Test
+    void givenANegativeSellInValueWhenUpdateThenItsValueDecreasesByOne() {
+      // Arrange
+      int quality = 50;
+      int sellIn = -1;
+      Item item = new Item(AGED_BRIE, sellIn, quality);
       GildedRose gildedRose = new GildedRose(new Item[] {item});
 
       // Act
@@ -126,7 +143,7 @@ class GildedRoseTest {
     @Test
     void givenSellInIsGreaterThan10WhenUpdateThenItsQualityIncreasesByOne() {
       // Arrange
-      int quality = 20;
+      int quality = 10;
       int sellIn = 11;
       Item item = new Item(BACKSTAGE_PASS, sellIn, quality);
       GildedRose gildedRose = new GildedRose(new Item[] {item});
@@ -143,7 +160,7 @@ class GildedRoseTest {
     @Test
     void givenSellInIs10WhenUpdateThenItsQualityIncreasesByTwo() {
       // Arrange
-      int quality = 20;
+      int quality = 10;
       int sellIn = 10;
       Item item = new Item(BACKSTAGE_PASS, sellIn, quality);
       GildedRose gildedRose = new GildedRose(new Item[] {item});
@@ -160,8 +177,25 @@ class GildedRoseTest {
     @Test
     void givenSellInLowerThan10AndHigherThan5WhenUpdateThenItsQualityIncreasesByTwo() {
       // Arrange
-      int quality = 20;
+      int quality = 10;
       int sellIn = 8;
+      Item item = new Item(BACKSTAGE_PASS, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new Item[] {item});
+
+      // Act
+      gildedRose.updateQuality();
+
+      // Assert
+      int newQuality = item.quality;
+      assertEquals(quality + 2, newQuality);
+    }
+
+    @DisplayName("Increases its quality by two when sell in is 6")
+    @Test
+    void givenSellInIs6WhenUpdateThenItsQualityIncreasesByTwo() {
+      // Arrange
+      int quality = 10;
+      int sellIn = 6;
       Item item = new Item(BACKSTAGE_PASS, sellIn, quality);
       GildedRose gildedRose = new GildedRose(new Item[] {item});
 
@@ -177,7 +211,7 @@ class GildedRoseTest {
     @Test
     void givenSellInIs5WhenUpdateThenItsQualityIncreasesByThree() {
       // Arrange
-      int quality = 20;
+      int quality = 10;
       int sellIn = 5;
       Item item = new Item(BACKSTAGE_PASS, sellIn, quality);
       GildedRose gildedRose = new GildedRose(new Item[] {item});
@@ -194,7 +228,7 @@ class GildedRoseTest {
     @Test
     void givenSellInIs1WhenUpdateThenItsQualityIncreasesByThree() {
       // Arrange
-      int quality = 20;
+      int quality = 10;
       int sellIn = 1;
       Item item = new Item(BACKSTAGE_PASS, sellIn, quality);
       GildedRose gildedRose = new GildedRose(new Item[] {item});
@@ -211,7 +245,7 @@ class GildedRoseTest {
     @Test
     void givenSellInIsZeroWhenUpdateThenItsQualityIsZero() {
       // Arrange
-      int quality = 20;
+      int quality = 10;
       int sellIn = 0;
       Item item = new Item(BACKSTAGE_PASS, sellIn, quality);
       GildedRose gildedRose = new GildedRose(new Item[] {item});
@@ -222,6 +256,23 @@ class GildedRoseTest {
       // Assert
       int newQuality = item.quality;
       assertEquals(0, newQuality);
+    }
+
+    @DisplayName("Does not exceed maximum quality of 50")
+    @Test
+    void givenAQualityOf49AndSellInIs1WhenUpdateThenQualityIs50() {
+      // Arrange
+      int quality = 49;
+      int sellIn = 1;
+      Item item = new Item(BACKSTAGE_PASS, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new Item[] {item});
+
+      // Act
+      gildedRose.updateQuality();
+
+      // Assert
+      int newQuality = item.quality;
+      assertEquals(50, newQuality);
     }
   }
 
@@ -287,6 +338,23 @@ class GildedRoseTest {
       assertEquals(quality - 1, newQuality);
     }
 
+    @DisplayName("Does not decrease below zero")
+    @Test
+    void givenAQualityOfZeroWhenUpdateThenQualityRemainsZero() {
+      // Arrange
+      int quality = 0;
+      int sellIn = 2;
+      Item item = new Item(REGULAR_ITEM, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new Item[] {item});
+
+      // Act
+      gildedRose.updateQuality();
+
+      // Assert
+      int newQuality = item.quality;
+      assertEquals(0, newQuality);
+    }
+
     @DisplayName("Decreases its quality by two if sellIn is zero")
     @Test
     void givenAQualityValueAndSellInIsZeroWhenUpdateThenQualityDecreasesByTwo() {
@@ -303,5 +371,82 @@ class GildedRoseTest {
       int newQuality = item.quality;
       assertEquals(quality - 2, newQuality);
     }
+
+    @DisplayName("Decreases its quality by two if sellIn is negative")
+    @Test
+    void givenANegativeSellInWhenUpdateThenQualityDecreasesByTwo() {
+      // Arrange
+      int quality = 10;
+      int sellIn = -1;
+      Item item = new Item(REGULAR_ITEM, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new Item[] {item});
+
+      // Act
+      gildedRose.updateQuality();
+
+      // Assert
+      int newQuality = item.quality;
+      assertEquals(quality - 2, newQuality);
+    }
   }
+
+
+  @Nested
+  @DisplayName("When update Conjured")
+  class TestCasesForConjuredRefactored {
+    public static final String CONJURED = "Conjured";
+
+    @DisplayName("Decreases its quality by two if sellIn is greater than zero")
+    @Test
+    void givenAQualityValueAndPositiveSellInWhenUpdateThenConjuredQualityDecreasesByTwo() {
+      // Arrange
+      int quality = 10;
+      int sellIn = 2;
+      Item item = new Item(CONJURED, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new Item[] {item});
+
+      // Act
+      gildedRose.updateQuality();
+
+      // Assert
+      int newQuality = item.quality;
+      assertEquals(quality - 2, newQuality);
+    }
+
+    @DisplayName("Decreases its quality by four if sellIn is zero")
+    @Test
+    void givenAQualityValueAndSellInIsZeroWhenUpdateThenConjuredQualityDecreasesByFour() {
+      // Arrange
+      int quality = 10;
+      int sellIn = 0;
+      Item item = new Item(CONJURED, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new Item[] {item});
+
+      // Act
+      gildedRose.updateQuality();
+
+      // Assert
+      int newQuality = item.quality;
+      assertEquals(quality - 4, newQuality);
+    }
+
+    @DisplayName("Does not decrease below zero")
+    @Test
+    void givenAQualityOfOneAndSellInIsZeroWhenUpdateThenConjuredQualityRemainsZero() {
+      // Arrange
+      int quality = 1;
+      int sellIn = 0;
+      Item item = new Item(CONJURED, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new Item[] {item});
+
+      // Act
+      gildedRose.updateQuality();
+
+      // Assert
+      int newQuality = item.quality;
+      assertEquals(0, newQuality);
+    }
+  }
+
+
 }
